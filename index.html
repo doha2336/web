@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You, Always</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loader" class="loader">
+    <div class="loader__flower"></div>
+    <p>Loading love...</p>
+  </div>
+
+  <button id="musicToggle" class="music-toggle" aria-label="Play or pause music">
+    <i class="fa-solid fa-music"></i>
+    <span>Music</span>
+  </button>
+
+  <iframe
+    id="bgMusic"
+    class="music-frame"
+    title="Background music player"
+    src=""
+    allow="autoplay; encrypted-media"
+    referrerpolicy="strict-origin-when-cross-origin"
+  ></iframe>
+
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <div id="heartsLayer" class="floating-layer" aria-hidden="true"></div>
+
+  <section id="welcome" class="panel hero">
+    <div class="hero__glass reveal">
+      <p class="eyebrow">A little something from the heart</p>
+      <h1 id="heroGreeting">Hey <span>Ashraf</span> ❤️</h1>
+      <p class="hero__subtitle">I made something special just for you.</p>
+      <button id="beginBtn" class="glow-btn">Click to Begin</button>
+    </div>
+  </section>
+
+  <main id="experience" class="experience">
+    <section class="section reveal question-section">
+      <div class="section__heading">
+        <p class="eyebrow">Just one question</p>
+        <h2>Is it true or false: Ashraf loves Doha?</h2>
+      </div>
+      <div class="question glass-card">
+        <p class="question__prompt">Choose carefully.</p>
+        <div class="question__actions">
+          <button id="trueBtn" class="glow-btn glow-btn--large">True</button>
+          <div id="falseArea" class="false-area" aria-label="False answer area">
+            <button id="falseBtn" class="ghost-btn">False</button>
+          </div>
+        </div>
+        <div id="answerReveal" class="answer-reveal" aria-live="polite">
+          <p>Yaaay ❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section__heading">
+        <p class="eyebrow">Words I want you to keep</p>
+        <h2>Love Letter</h2>
+      </div>
+      <div class="letter glass-card">
+        <p id="typewriter" class="typewriter" contenteditable="true" spellcheck="false"></p>
+        <button id="letterNextBtn" class="glow-btn glow-btn--large page-next" hidden>Continue ✨</button>
+      </div>
+    </section>
+
+    <section class="section reveal surprise-section">
+      <div class="surprise glass-card story-card">
+        <p class="eyebrow">Ready for your surprise?</p>
+        <h2>Ready for your surprise?</h2>
+        <div id="storyText" class="story-text typewriter" aria-live="polite"></div>
+        <div id="storyChoices" class="story-choices" aria-label="Story choices"></div>
+      </div>
+    </section>
+
+    <section class="section reveal ending">
+      <div class="ending__glass glass-card">
+        <p class="eyebrow">Forever and always</p>
+        <h2 class="ending__title">Thank You ❤️</h2>
+        <p class="ending__subtitle">I know I tease you a lot, but I’m genuinely so grateful for every kind, sweet, and beautiful thing you do. You make loving you feel ridiculously easy.</p>
+        <button id="restartBtn" class="glow-btn glow-btn--large restart-btn">Restart</button>
+        <div class="ending-hearts" aria-hidden="true">
+          <span>💗</span><span>✨</span><span>💞</span><span>💫</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="surpriseModal" class="modal" aria-hidden="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content glass-card" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+      <p class="eyebrow">One Last Surprise</p>
+      <h2 id="surpriseTitle">You mean so much to me</h2>
+      <p id="modalMessage">You've made my world brighter just by being in it. Thank you for every smile, every laugh, and every little moment. ❤️</p>
+      <button id="closeModal" class="glow-btn">Close</button>
+    </div>
+  </div>
+
+  <template id="heartTemplate">
+    <span class="heart-piece">❤️</span>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
